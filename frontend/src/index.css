@@ -1,0 +1,148 @@
+/* =====================================================
+   Agentica 2.0 Style Guide — Global CSS
+   Fonts: Bebas Neue (headings) | Montserrat (body)
+   Gradient: #7353F6 → #00CCFF
+   ===================================================== */
+
+/* ─── CSS Custom Properties (mapped from theme.js tokens) ─── */
+:root {
+  /* Brand Colors */
+  --color-purple:          #7353F6;
+  --color-lavender:        #A88BFF;
+  --color-pale-purple:     #EBE4FF;
+  --color-sky-blue:        #5CC9F5;
+  --color-deep-sky-blue:   #00CCFF;
+  --color-graphite:        #2C2C2C;
+  --color-neutral-dark:    #231F20;
+  --color-light-gray:      #EBEBEB;
+
+  /* Gradient (official: Purple → Deep Sky Blue) */
+  --gradient-primary:      linear-gradient(135deg, #7353F6, #00CCFF);
+  --gradient-glow:         linear-gradient(135deg, rgba(115,83,246,0.3), rgba(0,204,255,0.3));
+
+  /* Dark-mode surfaces */
+  --surface-0:   #0E0F14;
+  --surface-1:   #16171d;
+  --surface-2:   #1f2028;
+  --surface-3:   #2a2c37;
+  --border:      rgba(255,255,255,0.08);
+
+  /* Text */
+  --text-primary:   #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted:     #6B7280;
+  --text-heading:   #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:    'Montserrat', 'Inter', system-ui, sans-serif;
+  --font-mono:    ui-monospace, Consolas, monospace;
+}
+
+/* ─── Reset ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Base ─── */
+html {
+  font-size: 16px;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  overflow-x: hidden;
+}
+
+/* ─── Root container — full bleed, no artificial borders ─── */
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Headings use Bebas Neue ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400; /* Bebas Neue only has 400 */
+  color: var(--text-heading);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+/* ─── Body copy uses Montserrat ─── */
+p, span, label, input, textarea, button, li, a {
+  font-family: var(--font-body);
+}
+
+/* ─── Code ─── */
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* ─── Anchor reset ─── */
+a {
+  color: var(--color-lavender);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ─── Scrollbar styling ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-purple);
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
+/* ─── Spinner keyframe for Button loading state ─── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Gradient text utility ─── */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass surface utility ─── */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
